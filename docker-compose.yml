@@ -1,0 +1,19 @@
+services:
+  mongo:
+    image: mongo
+    container_name: inv-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  redis:
+    image: redis:8.4-alpine
+    container_name: inv-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+volumes:
+  mongo_data:
